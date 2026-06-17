@@ -11,3 +11,5 @@ export const selectIsAuthChecked = (state: RootState) =>
 export const selectUserName = (state: RootState) => state.user.user?.name;
 
 export const selectUserLoading = (state: RootState) => state.user.isLoading;
+
+export const selectUserError = (state: RootState) => state.user.error;
