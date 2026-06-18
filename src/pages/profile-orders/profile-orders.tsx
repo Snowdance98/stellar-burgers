@@ -1,4 +1,4 @@
-import { FC, useCallback, useEffect } from 'react';
+import { FC, useEffect } from 'react';
 
 import { Preloader } from '@ui';
 import { ProfileOrdersUI } from '@ui-pages';
@@ -8,10 +8,6 @@ import {
   selectProfileOrdersError,
   selectProfileOrdersLoading
 } from '@selectors';
-import {
-  profileOrdersWsConnect,
-  profileOrdersWsDisconnect
-} from '../../services/middleware/profileOrdersMiddleware';
 import { useDispatch, useSelector } from '../../services/store';
 
 export const ProfileOrders: FC = () => {
@@ -20,18 +16,9 @@ export const ProfileOrders: FC = () => {
   const isLoading = useSelector(selectProfileOrdersLoading);
   const error = useSelector(selectProfileOrdersError);
 
-  const loadOrders = useCallback(() => {
+  useEffect(() => {
     dispatch(fetchProfileOrders());
   }, [dispatch]);
-
-  useEffect(() => {
-    loadOrders();
-    dispatch(profileOrdersWsConnect());
-
-    return () => {
-      dispatch(profileOrdersWsDisconnect());
-    };
-  }, [dispatch, loadOrders]);
 
   if (isLoading && !orders.length) {
     return <Preloader />;

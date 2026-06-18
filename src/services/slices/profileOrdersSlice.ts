@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { getOrdersApi } from '@api';
 import { TOrder } from '@utils-types';
 
@@ -22,11 +22,7 @@ const initialState: TProfileOrdersState = {
 export const profileOrdersSlice = createSlice({
   name: 'profileOrders',
   initialState,
-  reducers: {
-    profileOrdersWsMessage: (state, action: PayloadAction<TOrder[]>) => {
-      state.orders = action.payload;
-    }
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(fetchProfileOrders.pending, (state) => {
@@ -44,7 +40,5 @@ export const profileOrdersSlice = createSlice({
       });
   }
 });
-
-export const { profileOrdersWsMessage } = profileOrdersSlice.actions;
 
 export default profileOrdersSlice.reducer;

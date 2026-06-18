@@ -6,12 +6,7 @@ export {
   removeIngredient,
   type TConstructorState
 } from './constructorSlice';
-export {
-  fetchFeeds,
-  feedSlice,
-  feedWsMessage,
-  type TFeedState
-} from './feedSlice';
+export { fetchFeeds, feedSlice, type TFeedState } from './feedSlice';
 export {
   fetchIngredients,
   ingredientsSlice,
@@ -28,7 +23,6 @@ export {
 export {
   fetchProfileOrders,
   profileOrdersSlice,
-  profileOrdersWsMessage,
   type TProfileOrdersState
 } from './profileOrdersSlice';
 export {

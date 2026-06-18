@@ -8,10 +8,6 @@ import {
   selectFeedLoading,
   selectFeedOrders
 } from '@selectors';
-import {
-  feedWsConnect,
-  feedWsDisconnect
-} from '../../services/middleware/feedMiddleware';
 import { useDispatch, useSelector } from '../../services/store';
 
 export const Feed: FC = () => {
@@ -26,11 +22,6 @@ export const Feed: FC = () => {
 
   useEffect(() => {
     dispatch(fetchFeeds());
-    dispatch(feedWsConnect());
-
-    return () => {
-      dispatch(feedWsDisconnect());
-    };
   }, [dispatch]);
 
   if (isLoading && !orders.length) {

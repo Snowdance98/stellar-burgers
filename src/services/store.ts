@@ -6,15 +6,11 @@ import {
   useSelector as selectorHook
 } from 'react-redux';
 
-import { feedMiddleware } from './middleware/feedMiddleware';
-import { profileOrdersMiddleware } from './middleware/profileOrdersMiddleware';
 import { rootReducer } from './rootReducer';
 
 const store = configureStore({
   reducer: rootReducer,
-  devTools: process.env.NODE_ENV !== 'production',
-  middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(feedMiddleware, profileOrdersMiddleware)
+  devTools: process.env.NODE_ENV !== 'production'
 });
 
 export type RootState = ReturnType<typeof rootReducer>;

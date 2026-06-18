@@ -1,6 +1,6 @@
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { getFeedsApi } from '@api';
-import { TOrder, TOrdersData } from '@utils-types';
+import { TOrder } from '@utils-types';
 
 export const fetchFeeds = createAsyncThunk('feed/fetchFeeds', getFeedsApi);
 
@@ -23,13 +23,7 @@ const initialState: TFeedState = {
 export const feedSlice = createSlice({
   name: 'feed',
   initialState,
-  reducers: {
-    feedWsMessage: (state, action: PayloadAction<TOrdersData>) => {
-      state.orders = action.payload.orders;
-      state.total = action.payload.total;
-      state.totalToday = action.payload.totalToday;
-    }
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(fetchFeeds.pending, (state) => {
@@ -49,7 +43,5 @@ export const feedSlice = createSlice({
       });
   }
 });
-
-export const { feedWsMessage } = feedSlice.actions;
 
 export default feedSlice.reducer;
